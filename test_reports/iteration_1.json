@@ -1,0 +1,77 @@
+{
+  "summary": "Tested Lumina Reads backend (17/17 pytest passing) and frontend e2e flows (signup, onboarding, dashboard, library import, search, series). Core functionality works. Found 1 real backend issue (unhandled OpenLibrary timeout -> 500) and 1 env issue (Emergent LLM budget exceeded mid-test) and 1 minor a11y warning.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "GET /api/books/search",
+        "issue": "Intermittent 500 when OpenLibrary call hits httpx.ConnectTimeout. gbooks_search() does not catch httpx exceptions so a transient upstream failure surfaces as Internal Server Error to the user (toast: 'Search failed'). Reproduced 3 times across tests.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "POST /api/recommendations/generate",
+        "issue": "Emergent LLM key hit 'Budget has been exceeded! Current cost: 0.006789, Max budget: 0.001' after a few requests. Endpoint logic is correct (works fine in pytest run that ran first), but key/budget limit is very low for repeat testing. Returns 500 with the litellm error message — would be nicer to surface 429 or a friendlier error."
+      },
+      {
+        "endpoint": "POST /api/library/import-preview",
+        "issue": "Single auth call returned 403 on first attempt during e2e (race / token not attached yet on first call). Subsequent calls 200. Not reproducible reliably."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Search page",
+        "issue": "When backend returns 500 (upstream OpenLibrary timeout), user sees 'Search failed' toast with no retry/diagnostic. Need either graceful fallback or retry. Same surface affects Onboarding step 2 search.",
+        "affected_selectors": ["search-btn", "onboarding-search-btn"]
+      },
+      {
+        "flow": "Dashboard recommendations",
+        "issue": "When LLM budget exceeded, 'Get my 5 picks' fails silently — only a generic toast. No indication of cause. Same with onboarding-finish dependence.",
+        "affected_selectors": ["generate-recs-btn"]
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "All Radix dialogs (ImportDialog, BookDetailDialog)",
+        "issues": ["Accessibility console warnings: 'DialogContent requires a DialogTitle' and 'Missing Description or aria-describedby'. Wrap title in VisuallyHidden or add proper DialogTitle/DialogDescription."]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_lumina_backend.py",
+    "/app/backend/tests/conftest.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Catch httpx exceptions in gbooks_search() and either return empty list or HTTPException(503) so /api/books/search and /api/library/import-preview degrade gracefully instead of 500.",
+    "Improve error UX on Search and Onboarding when search fails (show 'temporarily unavailable, try again' rather than generic 'Search failed').",
+    "Handle LLM budget/quota errors in /api/recommendations/generate distinctly (e.g. surface 'quota exceeded' message) — currently raises 500 with raw litellm error.",
+    "Fix Radix Dialog a11y: add DialogTitle (VisuallyHidden if needed) and DialogDescription/aria-describedby in ImportDialog and BookDetailDialog."
+  ],
+  "critical_code_review_comments": [
+    "server.py mixes Google Books field name google_id with OpenLibrary IDs (OL...W). Field is mislabeled — rename to book_id with backward-compatible alias or document clearly. Currently leaking implementation choice into the API contract.",
+    "gbooks_search() lacks any exception handling around httpx call; relies on raise_for_status only. Add try/except for httpx.RequestError and TimeoutException.",
+    "/api/recommendations/generate has no rate-limit/cool-down — repeated calls will rapidly drain Emergent LLM budget. Consider caching last result for N minutes per user.",
+    "/api/library/import-preview synchronously serial-calls OpenLibrary per line (up to 50); could batch / parallelize with asyncio.gather to reduce latency.",
+    "JWT_SECRET in /app/backend/.env is committed default 'lumina-reads-super-secret-key-change-in-prod-2026'. Acceptable for dev only.",
+    "Detail dialogs use Radix Dialog without DialogTitle - breaks a11y."
+  ],
+  "updated_files": [
+    "/app/backend/tests/conftest.py",
+    "/app/backend/tests/test_lumina_backend.py"
+  ],
+  "success_rate": {"backend": "100% (17/17 pytest)", "frontend": "~85% (search intermittently fails due to upstream)"},
+  "test_credentials": "smoke@test.com / pass123 (existing). Fresh users created via signup as needed (must use a valid email TLD; .test TLD rejected by EmailStr).",
+  "seed_data_creation": "Created several throwaway accounts via /api/auth/signup with @example.com emails. Library entries with 'Test Import Book' prefix were cleaned up after import tests.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest at /app/backend/tests/test_lumina_backend.py covers all endpoints. EmailStr validation in FastAPI rejects .test TLDs — use @example.com for fresh signups. Emergent LLM budget is very tight: a single recommendations test consumes ~$0.007 and the cap appears to be near $0.001 per key — running rec tests repeatedly will fail with budget_exceeded. The /api/books/search and import-preview can return 500 on OpenLibrary connect timeouts (real bug). Frontend tests use REACT_APP_BACKEND_URL.",
+  "rca_of_issues": {
+    "search_500": "gbooks_search() in /app/backend/server.py:184 uses httpx.AsyncClient with raise_for_status() but no try/except. When OpenLibrary's https://openlibrary.org/search.json connection times out (httpx.ConnectTimeout), FastAPI converts the unhandled exception into 500. Fix: wrap call in try/except httpx.HTTPError and return [] or raise HTTPException(503, 'Book service unavailable').",
+    "llm_budget": "Emergent LLM key has a very low budget cap that gets exceeded after ~1-2 recommendations calls. Not a code bug — environment/key configuration issue. Recommend longer-cache + better error surfacing.",
+    "import_preview_403_once": "Single occurrence; likely a JS race where the Authorization header wasn't set on first call after fresh login. Not consistently reproducible."
+  }
+}

@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #F7F5F0;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F0EDE6;
+  --text-primary: #2C2724;
+  --text-secondary: #4A4440;
+  --text-muted: #736B66;
+  --text-overline: #8C837C;
+  --brand-primary: #2C5545;
+  --brand-primary-hover: #224236;
+  --brand-accent: #C86A51;
+  --brand-star: #D9A05B;
+  --border-default: #E5E0D8;
+}
+
+html, body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "Manrope", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #2C5545;
+  color: #F7F5F0;
+}
+
+.font-serif { font-family: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; }
+.font-sans { font-family: "Manrope", system-ui, sans-serif; }
+
+@layer base {
+  :root {
+    --background: 42 33% 95%;
+    --foreground: 24 11% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 11% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 11% 15%;
+    --primary: 152 32% 25%;
+    --primary-foreground: 42 33% 96%;
+    --secondary: 40 18% 92%;
+    --secondary-foreground: 24 11% 15%;
+    --muted: 40 18% 92%;
+    --muted-foreground: 24 6% 43%;
+    --accent: 14 49% 55%;
+    --accent-foreground: 42 33% 96%;
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 42 33% 96%;
+    --border: 36 22% 87%;
+    --input: 36 22% 87%;
+    --ring: 152 32% 25%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+/* Subtle book paper grain on landing */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(44, 39, 36, 0.025) 1px, transparent 1px),
+    radial-gradient(rgba(44, 39, 36, 0.02) 1px, transparent 1px);
+  background-size: 22px 22px, 7px 7px;
+  background-position: 0 0, 11px 11px;
+}
+
+.fade-in { animation: fadeIn 500ms ease-out both; }
+.slide-up { animation: slideUp 500ms ease-out both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #D9D2C5; border-radius: 6px; }

@@ -1,0 +1,159 @@
+{
+  "project_overview": {
+    "name": "Lumina Reads",
+    "domain": "Personal Reading Companion & Library Tracker",
+    "theme": "Light",
+    "archetype": "1 (Organic & Earthy)",
+    "emotional_tone": "Calm, cozy, mindful, intellectual, tactile"
+  },
+  "typography": {
+    "rules": {
+      "headings": {
+        "family": "Cormorant Garamond, serif",
+        "tailwind_class": "font-serif",
+        "weights": ["font-medium", "font-bold"],
+        "spacing": "tracking-tight",
+        "usage": "Use for all page titles, section headers, and book titles."
+      },
+      "body": {
+        "family": "Manrope, sans-serif",
+        "tailwind_class": "font-sans",
+        "weights": ["font-light", "font-normal", "font-semibold"],
+        "spacing": "tracking-normal",
+        "usage": "Use for all UI elements, descriptions, forms, and small text."
+      }
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight",
+      "h3": "text-xl sm:text-2xl tracking-tight",
+      "body": "text-base leading-relaxed text-[#4A4440]",
+      "small": "text-sm text-[#736B66]",
+      "overline": "text-xs uppercase tracking-[0.2em] font-semibold text-[#8C837C]"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#F7F5F0",
+      "surface": "#FFFFFF",
+      "surface_hover": "#F0EDE6",
+      "description": "Warm sand base to reduce eye strain and mimic the feel of paper."
+    },
+    "text": {
+      "primary": "#2C2724",
+      "secondary": "#4A4440",
+      "muted": "#736B66",
+      "inverse": "#F7F5F0"
+    },
+    "brand": {
+      "primary": "#2C5545",
+      "primary_hover": "#224236",
+      "accent": "#C86A51",
+      "star_rating": "#D9A05B"
+    },
+    "border": {
+      "default": "#E5E0D8",
+      "focus": "#2C5545"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Generous Spacing (p-8 to p-12) to give breathing room for text. Avoid visual clutter.",
+    "container": "max-w-7xl mx-auto px-6 md:px-12 lg:px-16",
+    "grid_system": {
+      "dashboard": "Bento grid protocol: grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 or gap-8",
+      "book_list": "grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6"
+    },
+    "surfaces": {
+      "cards": "bg-[#FFFFFF] border border-[#E5E0D8] rounded-xl overflow-hidden transition-all duration-300",
+      "cards_hover": "hover:shadow-md hover:-translate-y-1 hover:border-[#2C5545]/30",
+      "buttons": "rounded-full px-6 py-3 font-sans font-medium transition-colors"
+    }
+  },
+  "components": {
+    "shadcn_required": [
+      "button",
+      "input",
+      "card",
+      "dialog",
+      "dropdown-menu",
+      "tabs",
+      "badge",
+      "progress",
+      "toast (sonner)"
+    ],
+    "customizations": {
+      "button": "Primary buttons: bg-[#2C5545] text-[#F7F5F0] hover:bg-[#224236] rounded-full. Secondary: border border-[#E5E0D8] bg-transparent text-[#2C2724] hover:bg-[#F0EDE6].",
+      "card": "Remove default heavy shadows. Use flat #FFFFFF backgrounds with 1px #E5E0D8 borders. Padding inside cards must be generous (p-6 or p-8).",
+      "badge": "Pill-shaped, soft backgrounds (e.g., bg-[#2C5545]/10 text-[#2C5545]) for genres. Use Terracotta bg for 'New in Series' alerts.",
+      "input": "bg-[#FFFFFF] border-[#E5E0D8] focus-visible:ring-[#2C5545] rounded-lg"
+    }
+  },
+  "pages_and_flows": {
+    "landing_login": {
+      "layout": "Split screen (50/50). Left side: aesthetic hero image filling the viewport with a soft black/20 overlay and the brand logo. Right side: Minimalist login/signup form centered vertically.",
+      "visuals": "Use 'onboarding_hero' image on the left."
+    },
+    "onboarding": {
+      "layout": "Centered multi-step form. Max-w-2xl. Step 1: Select favorite genres from a grid of badges. Step 2: Search input + visual grid to pick 3+ favorite books.",
+      "interactions": "Smooth fade between steps. Selected genres/books get a green border and check icon."
+    },
+    "dashboard": {
+      "layout": "Bento Grid Dashboard. Top Nav with Search and Profile.",
+      "sections": [
+        {
+          "name": "AI Recommendations (The Hero)",
+          "span": "col-span-1 md:col-span-3 lg:col-span-4",
+          "content": "Horizontal scroll or bento arrangement of 5 AI-recommended books. Show cover, title, 'Why we recommend this' text snippet."
+        },
+        {
+          "name": "Series Tracker Alerts",
+          "span": "col-span-1 md:col-span-2",
+          "content": "List of series the user follows. Highlight with Terracotta dot if a new book is out. 'Out Now: Book 4 of The Stormlight Archive'."
+        },
+        {
+          "name": "Reading Stats & Goals",
+          "span": "col-span-1 md:col-span-1",
+          "content": "Progress bar for yearly reading goal. Total books read metric."
+        },
+        {
+          "name": "Personal Library (Recent)",
+          "span": "col-span-1 md:col-span-3 lg:col-span-4",
+          "content": "Grid of recently read books with their star ratings (Ochre color) and a snippet of the user's review."
+        }
+      ]
+    },
+    "book_detail_modal": {
+      "layout": "Two-column layout inside a Shadcn Dialog. Left: Book Cover. Right: Title, Author, Summary, AI Recommendation Reason, and actions (Add to Library, Rate, Review)."
+    }
+  },
+  "media": {
+    "image_urls": {
+      "onboarding_hero": {
+        "url": "https://images.unsplash.com/photo-1771499931728-b0f578f46765?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwyfHxjb3p5JTIwcmVhZGluZyUyMG5vb2slMjBtb3JuaW5nJTIwbGlnaHR8ZW58MHx8fHwxNzc4NDg1NzQzfDA&ixlib=rb-4.1.0&q=85",
+        "description": "A mug of coffee beside a book and glasses in warm morning light. Use for the split-screen login/signup page."
+      },
+      "bookshelf_bg": {
+        "url": "https://images.unsplash.com/photo-1601546101027-753e8037792d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwYm9vayUyMGFlc3RoZXRpY3xlbnwwfHx8fDE3Nzg0ODU3NDB8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Minimalist bookshelf. Use as an accent background for empty states or the 'Add Book' search modal."
+      },
+      "default_book_cover": {
+        "url": "https://images.unsplash.com/photo-1621944192380-808416c390e2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxibGFuayUyMG1pbmltYWwlMjBoYXJkY292ZXIlMjBib29rfGVufDB8fHx8MTc3ODQ4NTc0M3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Blank minimalist white hardcover book. Use as the fallback/placeholder image when an API does not return a book cover."
+      }
+    }
+  },
+  "motion_and_accessibility": {
+    "motion": "Subtle, mindful animations. No bouncy or erratic movement. Use ease-out for hover states (duration-300). Use framer-motion for page transitions if applicable.",
+    "accessibility": "Ensure text contrast meets APCA/WCAG standards. The #2C2724 text on #F7F5F0 background is highly accessible. Focus states must use the #2C5545 ring. Use data-testid on all interactive elements."
+  },
+  "instructions_to_main_agent": [
+    "Install lucide-react for icons.",
+    "Import Cormorant Garamond and Manrope from Google Fonts in index.html.",
+    "Set up Tailwind config with the custom colors provided in the 'colors' section.",
+    "Implement the landing page with the 'onboarding_hero' image taking up the left half of the screen.",
+    "Build the dashboard using a CSS Grid (Bento style) to hold the AI recommendations, Series tracker, and personal library sections.",
+    "Ensure all buttons and inputs use the defined border-radius (rounded-full for primary buttons, rounded-lg for inputs).",
+    "NEVER use placeholder text for images. Always fallback to the 'default_book_cover' image URL provided if a book cover is missing.",
+    "Add data-testid to every button, link, and form input."
+  ]
+}
